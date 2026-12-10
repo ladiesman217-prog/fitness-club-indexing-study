@@ -1,0 +1,241 @@
+openapi: 3.0.3
+info:
+  title: FORMA Fitness Club API
+  version: 1.0.0
+  description: >-
+    REST API учебного Java 17 приложения для управления клиентами фитнес-клуба,
+    тренерами и персональными занятиями. Сервер предназначен для локальной
+    демонстрации и привязывается к 127.0.0.1.
+servers:
+  - url: http://localhost:5000
+    description: Локальный сервер разработки
+tags:
+  - name: Dashboard
+  - name: Members
+  - name: Trainers
+  - name: Bookings
+paths:
+  /api/dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Сводные показатели клуба
+      responses:
+        '200':
+          description: Показатели базы
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/members:
+    get:
+      tags: [Members]
+      summary: Список клиентов с поиском и фильтром
+      parameters:
+        - in: query
+          name: q
+          description: Подстрока для поиска в имени, email или телефоне
+          schema: { type: string, default: '' }
+        - in: query
+          name: status
+          description: Статус клиента
+          schema: { type: string, enum: [ALL, ACTIVE, EXPIRED], default: ALL }
+      responses:
+        '200':
+          description: Список клиентов
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Member' }
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags: [Members]
+      summary: Зарегистрировать клиента
+      description: При успешной вставке новая запись получает абонемент со сроком действия и ACTIVE статусом.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [name, email, phone, plan]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 140 }
+                email: { type: string, format: email, maxLength: 180 }
+                phone: { type: string, minLength: 1, maxLength: 40 }
+                plan: { type: string, enum: [START, PREMIUM, ROYAL] }
+      responses:
+        '201':
+          description: Клиент создан
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { id: { type: integer, format: int64 } }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Email уже зарегистрирован
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/members/{id}/status:
+    post:
+      tags: [Members]
+      summary: Переключить статус клиента
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Статус переключён
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { status: { type: string, enum: [ACTIVE, EXPIRED] } }
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/members/{id}:
+    delete:
+      tags: [Members]
+      summary: Удалить клиента
+      description: Связанные бронирования удаляются каскадно ограничением базы данных.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Клиент удалён
+          content:
+            application/json:
+              schema: { type: object, properties: { deleted: { type: boolean, example: true } } }
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/trainers:
+    get:
+      tags: [Trainers]
+      summary: Список тренеров
+      responses:
+        '200':
+          description: Тренеры по ID
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Trainer' }
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/bookings:
+    get:
+      tags: [Bookings]
+      summary: Ближайшие персональные занятия
+      description: Возвращает до 12 строк начиная со вчерашнего дня.
+      responses:
+        '200':
+          description: Занятия вместе с именами клиента и тренера
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Booking' }
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags: [Bookings]
+      summary: Записать клиента на занятие
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [memberId, trainerId, sessionAt]
+              properties:
+                memberId: { type: integer, format: int64 }
+                trainerId: { type: integer, format: int64 }
+                sessionAt: { type: string, format: date-time, description: Локальное время ISO-8601, например 2026-12-10T17:30 }
+                note: { type: string, maxLength: 300 }
+      responses:
+        '201':
+          description: Запись создана
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: integer, format: int64 } } }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/ServerError'
+components:
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema: { type: integer, format: int64, minimum: 1 }
+  schemas:
+    Dashboard:
+      type: object
+      required: [membersTotal, membersActive, trainersTotal, bookingsWeek]
+      properties:
+        membersTotal: { type: integer }
+        membersActive: { type: integer }
+        trainersTotal: { type: integer }
+        bookingsWeek: { type: integer }
+    Member:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        plan: { type: string, enum: [START, PREMIUM, ROYAL] }
+        status: { type: string, enum: [ACTIVE, EXPIRED] }
+        start_date: { type: string, format: date }
+        end_date: { type: string, format: date }
+    Trainer:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        specialty: { type: string }
+        experience: { type: integer, minimum: 0 }
+        accent: { type: string }
+    Booking:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        session_at: { type: string, format: date-time }
+        status: { type: string, enum: [BOOKED, CANCELLED, COMPLETED] }
+        note: { type: string }
+        member_name: { type: string }
+        trainer_name: { type: string }
+        specialty: { type: string }
+    Error:
+      type: object
+      properties: { error: { type: string } }
+  responses:
+    BadRequest:
+      description: Отсутствующие или некорректные поля/значения
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Запись не найдена
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    ServerError:
+      description: Внутренняя ошибка или проблема подключения к БД
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  securitySchemes: {}
+security: []

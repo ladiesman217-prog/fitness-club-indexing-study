@@ -1,0 +1,73 @@
+﻿rows,query,condition,repeat,execution_ms,planning_ms,plan_nodes,shared_hit_blocks,shared_read_blocks
+1000,member_exact_name,without_index,0,0.648,0.267,Seq Scan,0,0
+1000,member_exact_name,without_index,1,0.682,0.051,Seq Scan,0,0
+1000,member_exact_name,without_index,2,0.344,0.037,Seq Scan,0,0
+1000,member_exact_name,without_index,3,0.349,0.042,Seq Scan,0,0
+1000,member_exact_name,without_index,4,0.632,0.044,Seq Scan,0,0
+1000,member_exact_name,without_index,5,0.296,0.039,Seq Scan,0,0
+1000,booking_week_range,without_index,0,0.121,0.292,"Limit, Sort, Seq Scan",0,0
+1000,booking_week_range,without_index,1,0.11,0.048,"Limit, Sort, Seq Scan",0,0
+1000,booking_week_range,without_index,2,0.114,0.046,"Limit, Sort, Seq Scan",0,0
+1000,booking_week_range,without_index,3,0.111,0.05,"Limit, Sort, Seq Scan",0,0
+1000,booking_week_range,without_index,4,0.109,0.047,"Limit, Sort, Seq Scan",0,0
+1000,booking_week_range,without_index,5,0.11,0.047,"Limit, Sort, Seq Scan",0,0
+1000,member_exact_name,with_index,0,0.069,0.957,Index Scan,0,0
+1000,member_exact_name,with_index,1,0.025,0.052,Index Scan,0,0
+1000,member_exact_name,with_index,2,0.025,0.053,Index Scan,0,0
+1000,member_exact_name,with_index,3,0.025,0.066,Index Scan,0,0
+1000,member_exact_name,with_index,4,0.025,0.064,Index Scan,0,0
+1000,member_exact_name,with_index,5,0.032,0.073,Index Scan,0,0
+1000,booking_week_range,with_index,0,0.069,0.208,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+1000,booking_week_range,with_index,1,0.056,0.091,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+1000,booking_week_range,with_index,2,0.045,0.09,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+1000,booking_week_range,with_index,3,0.045,0.097,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+1000,booking_week_range,with_index,4,0.053,0.113,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+1000,booking_week_range,with_index,5,0.045,0.09,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,member_exact_name,without_index,0,3.1,0.251,Seq Scan,0,0
+10000,member_exact_name,without_index,1,3.582,0.046,Seq Scan,0,0
+10000,member_exact_name,without_index,2,2.97,0.038,Seq Scan,0,0
+10000,member_exact_name,without_index,3,3.24,0.038,Seq Scan,0,0
+10000,member_exact_name,without_index,4,2.965,0.038,Seq Scan,0,0
+10000,member_exact_name,without_index,5,3.446,0.043,Seq Scan,0,0
+10000,booking_week_range,without_index,0,1.006,0.201,"Limit, Sort, Seq Scan",0,0
+10000,booking_week_range,without_index,1,0.864,0.049,"Limit, Sort, Seq Scan",0,0
+10000,booking_week_range,without_index,2,0.849,0.051,"Limit, Sort, Seq Scan",0,0
+10000,booking_week_range,without_index,3,0.914,0.049,"Limit, Sort, Seq Scan",0,0
+10000,booking_week_range,without_index,4,0.958,0.069,"Limit, Sort, Seq Scan",0,0
+10000,booking_week_range,without_index,5,1.752,0.095,"Limit, Sort, Seq Scan",0,0
+10000,member_exact_name,with_index,0,0.068,0.198,Index Scan,0,0
+10000,member_exact_name,with_index,1,0.025,0.049,Index Scan,0,0
+10000,member_exact_name,with_index,2,0.024,0.047,Index Scan,0,0
+10000,member_exact_name,with_index,3,0.023,0.045,Index Scan,0,0
+10000,member_exact_name,with_index,4,0.023,0.045,Index Scan,0,0
+10000,member_exact_name,with_index,5,0.031,0.055,Index Scan,0,0
+10000,booking_week_range,with_index,0,0.128,0.21,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,booking_week_range,with_index,1,0.099,0.086,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,booking_week_range,with_index,2,0.098,0.081,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,booking_week_range,with_index,3,0.103,0.087,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,booking_week_range,with_index,4,0.098,0.08,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+10000,booking_week_range,with_index,5,0.113,0.084,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",0,0
+100000,member_exact_name,without_index,0,50.946,11.119,Seq Scan,0,0
+100000,member_exact_name,without_index,1,30.486,0.06,Seq Scan,0,0
+100000,member_exact_name,without_index,2,33.525,0.052,Seq Scan,0,0
+100000,member_exact_name,without_index,3,30.995,0.063,Seq Scan,0,0
+100000,member_exact_name,without_index,4,30.381,0.056,Seq Scan,0,0
+100000,member_exact_name,without_index,5,30.643,0.047,Seq Scan,0,0
+100000,booking_week_range,without_index,0,16.651,7.767,"Limit, Sort, Seq Scan",0,0
+100000,booking_week_range,without_index,1,11.567,0.111,"Limit, Sort, Seq Scan",0,0
+100000,booking_week_range,without_index,2,8.691,0.1,"Limit, Sort, Seq Scan",0,0
+100000,booking_week_range,without_index,3,7.989,0.052,"Limit, Sort, Seq Scan",0,0
+100000,booking_week_range,without_index,4,8.053,0.046,"Limit, Sort, Seq Scan",0,0
+100000,booking_week_range,without_index,5,8.068,0.057,"Limit, Sort, Seq Scan",0,0
+100000,member_exact_name,with_index,0,0.082,0.222,Index Scan,0,0
+100000,member_exact_name,with_index,1,0.043,0.08,Index Scan,0,0
+100000,member_exact_name,with_index,2,0.03,0.052,Index Scan,0,0
+100000,member_exact_name,with_index,3,0.03,0.053,Index Scan,0,0
+100000,member_exact_name,with_index,4,0.036,0.053,Index Scan,0,0
+100000,member_exact_name,with_index,5,0.03,0.052,Index Scan,0,0
+100000,booking_week_range,with_index,0,0.072,0.197,"Limit, Index Scan",0,0
+100000,booking_week_range,with_index,1,0.084,0.092,"Limit, Index Scan",0,0
+100000,booking_week_range,with_index,2,0.056,0.083,"Limit, Index Scan",0,0
+100000,booking_week_range,with_index,3,0.058,0.077,"Limit, Index Scan",0,0
+100000,booking_week_range,with_index,4,0.057,0.076,"Limit, Index Scan",0,0
+100000,booking_week_range,with_index,5,0.058,0.077,"Limit, Index Scan",0,0

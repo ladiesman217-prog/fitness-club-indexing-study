@@ -1,0 +1,13 @@
+﻿rows,query,condition,repeats,mean_ms,median_ms,min_ms,max_ms,stdev_ms,plan_nodes,percent_reduction,speedup
+1000,member_exact_name,without_index,5,0.4606,0.349,0.296,0.682,0.18134166647519265,Seq Scan,,
+1000,member_exact_name,with_index,5,0.0264,0.025,0.025,0.032,0.003130495168499705,Index Scan,94.2683456361268,17.4469696969697
+1000,booking_week_range,without_index,5,0.1108,0.11,0.109,0.114,0.0019235384061671362,"Limit, Sort, Seq Scan",,
+1000,booking_week_range,with_index,5,0.048799999999999996,0.045,0.045,0.056,0.005310367218940702,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",55.95667870036102,2.2704918032786887
+10000,member_exact_name,without_index,5,3.2406,3.24,2.965,3.582,0.277454140354762,Seq Scan,,
+10000,member_exact_name,with_index,5,0.0252,0.024,0.023,0.031,0.003346640106136302,Index Scan,99.2223662284762,128.5952380952381
+10000,booking_week_range,without_index,5,1.0674,0.914,0.849,1.752,0.38511271077439135,"Limit, Sort, Seq Scan",,
+10000,booking_week_range,with_index,5,0.1022,0.099,0.098,0.113,0.006379655163094632,"Limit, Sort, Bitmap Heap Scan, Bitmap Index Scan",90.4253325838486,10.444227005870841
+100000,member_exact_name,without_index,5,31.206,30.643,30.381,33.525,1.3170303717075007,Seq Scan,,
+100000,member_exact_name,with_index,5,0.0338,0.03,0.03,0.043,0.005761944116355173,Index Scan,99.89168749599436,923.2544378698226
+100000,booking_week_range,without_index,5,8.8736,8.068,7.989,11.567,1.5323706470694354,"Limit, Sort, Seq Scan",,
+100000,booking_week_range,with_index,5,0.0626,0.058,0.056,0.084,0.011991663771137015,"Limit, Index Scan",99.29453660295708,141.75079872204472
